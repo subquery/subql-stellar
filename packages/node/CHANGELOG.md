@@ -5,8 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Changed
+- Update Stellar SDK to v16.4.1 to support Stellar protocol 30 (muxed contract addresses, `ScAddressType` 5). Indexers failed with `XDR Read Error: unknown ScAddressType member for value 5` on events carrying such an address. Requires Node.js 22 or later (#168)
 ### Fixed
 - Crash at the chain head when the soroban endpoint has not yet ingested the target ledger: JSON-RPC -32600 `startLedger must be within the ledger range` is now treated as a transient condition and the fetch waits for ingestion (bounded by the new `sorobanIngestWaitSeconds` endpoint config, default 600s) instead of failing fatally after retries (#167)
+- Reading the Stellar SDK version no longer assumes the SDK entry file's location, which changed in SDK 16 (#168)
 
 ## [6.2.0] - 2026-01-21
 ### Changed

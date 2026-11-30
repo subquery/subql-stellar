@@ -129,7 +129,7 @@ export class StellarApiService extends ApiService<
 
             while (retries < maxRetries) {
               try {
-                return await originalMethod.apply(currentApi, args);
+                return await Reflect.apply(originalMethod, currentApi, args);
               } catch (error: any) {
                 logger.warn(
                   `Request failed with api at height ${height} (retry ${retries}): ${error.message}`,
